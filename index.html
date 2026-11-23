@@ -2,204 +2,641 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Solar Monitor | Sistema Inteligente de Monitoramento Fotovoltaico</title>
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>
+      Solar Monitor | Sistema Inteligente de Monitoramento Fotovoltaico
+    </title>
+
     <meta
       name="description"
-      content="Dashboard acadêmico de monitoramento fotovoltaico em simulação com dados em tempo real."
+      content="Dashboard acadêmico de monitoramento fotovoltaico em simulação e modo real."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
 
+    <!--
+      IMPORTANTE:
+      Não usamos Google Fonts aqui para o dashboard
+      poder funcionar sem internet.
+    -->
+
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
   </head>
+
   <body>
+
     <div class="app-shell">
+
+      <!-- =====================================================
+           TOPO
+      ====================================================== -->
+
       <header class="topbar">
+
         <div class="brand-block">
-          <div class="brand-icon">☀</div>
-          <div class="brand-text">
-            <div class="eyebrow">LABORATÓRIO DE ENERGIA RENOVÁVEL</div>
-            <h1>SOLAR MONITOR</h1>
-            <p>Sistema Inteligente de Monitoramento Fotovoltaico</p>
+
+          <div class="brand-icon">
+            ☀
           </div>
+
+          <div class="brand-text">
+
+            <div class="eyebrow">
+              LABORATÓRIO DE ENERGIA RENOVÁVEL
+            </div>
+
+            <h1>
+              SOLAR MONITOR
+            </h1>
+
+            <p>
+              Sistema Inteligente de Monitoramento Fotovoltaico
+            </p>
+
+          </div>
+
         </div>
+
 
         <div class="header-tools">
+
           <div class="online-pill">
+
             <span class="online-dot"></span>
-            <span>SISTEMA ONLINE</span>
+
+            <span>
+              SISTEMA ONLINE
+            </span>
+
           </div>
 
-        <div class="mode-box">
-          <span>Modo:</span>
 
-          <select id="modeSelect" aria-label="Selecionar modo de operação">
-            <option value="simulation">SIMULAÇÃO</option>
-            <option value="real">REAL</option>
-          </select>
-        </div>
+          <div class="mode-box">
+
+            <span>
+              Modo:
+            </span>
+
+            <select
+              id="modeSelect"
+              aria-label="Selecionar modo de operação"
+            >
+
+              <option value="simulation">
+                SIMULAÇÃO
+              </option>
+
+              <option value="real">
+                REAL
+              </option>
+
+            </select>
+
+          </div>
+
 
           <div class="clock-box">
-            <span id="currentDateTime">--</span>
+
+            <span id="currentDateTime">
+              --
+            </span>
+
           </div>
+
         </div>
+
       </header>
 
-      <nav class="section-nav" aria-label="Navegação do dashboard">
-        <a href="#overview" class="nav-link active">Visão Geral</a>
-        <a href="#monitoring" class="nav-link">Tempo Real</a>
-        <a href="#simulation" class="nav-link">Simulação</a>
-        <a href="#maintenance" class="nav-link">Manutenção</a>
-        <a href="#events" class="nav-link">Eventos</a>
+
+      <!-- =====================================================
+           NAVEGAÇÃO
+      ====================================================== -->
+
+      <nav
+        class="section-nav"
+        aria-label="Navegação do dashboard"
+      >
+
+        <a
+          href="#overview"
+          class="nav-link active"
+        >
+          Visão Geral
+        </a>
+
+        <a
+          href="#monitoring"
+          class="nav-link"
+        >
+          Tempo Real
+        </a>
+
+        <a
+          href="#simulation"
+          class="nav-link"
+        >
+          Simulação
+        </a>
+
+        <a
+          href="#maintenance"
+          class="nav-link"
+        >
+          Manutenção
+        </a>
+
+        <a
+          href="#events"
+          class="nav-link"
+        >
+          Eventos
+        </a>
+
       </nav>
 
+
+      <!-- =====================================================
+           CONTEÚDO
+      ====================================================== -->
+
       <main class="dashboard">
-        <section id="overview" class="metrics-grid">
-          <article class="metric-card">
-            <div class="metric-header">
-              <span class="metric-icon sun">☀</span>
-              <span class="metric-label">IRRADIÂNCIA</span>
-            </div>
-            <div id="irradianciaValue" class="metric-value">812 W/m²</div>
-          </article>
+
+
+        <!-- ===================================================
+             CARDS
+        ==================================================== -->
+
+        <section
+          id="overview"
+          class="metrics-grid"
+        >
+
+
+          <!-- IRRADIÂNCIA -->
 
           <article class="metric-card">
+
             <div class="metric-header">
-              <span class="metric-icon bolt">⚡</span>
-              <span class="metric-label">TENSÃO</span>
+
+              <span class="metric-icon sun">
+                ☀
+              </span>
+
+              <span class="metric-label">
+                IRRADIÂNCIA
+              </span>
+
             </div>
-            <div id="tensaoValue" class="metric-value">20.12 V</div>
+
+            <div
+              id="irradianciaValue"
+              class="metric-value"
+            >
+              812 W/m²
+            </div>
+
           </article>
 
-          <article class="metric-card">
-            <div class="metric-header">
-              <span class="metric-icon plug">🔌</span>
-              <span class="metric-label">CORRENTE</span>
-            </div>
-            <div id="correnteValue" class="metric-value">4.72 A</div>
-          </article>
+
+          <!-- TENSÃO -->
 
           <article class="metric-card">
+
             <div class="metric-header">
-              <span class="metric-icon battery">🔋</span>
-              <span class="metric-label">POTÊNCIA</span>
+
+              <span class="metric-icon bolt">
+                ⚡
+              </span>
+
+              <span class="metric-label">
+                TENSÃO
+              </span>
+
             </div>
-            <div id="potenciaValue" class="metric-value">94.9 W</div>
+
+            <div
+              id="tensaoValue"
+              class="metric-value"
+            >
+              20.12 V
+            </div>
+
           </article>
 
-          <article class="metric-card">
-            <div class="metric-header">
-              <span class="metric-icon temp">🌡</span>
-              <span class="metric-label">TEMPERATURA</span>
-            </div>
-            <div id="temperaturaValue" class="metric-value">46.3 °C</div>
-          </article>
+
+          <!-- CORRENTE -->
 
           <article class="metric-card">
+
             <div class="metric-header">
-              <span class="metric-icon performance">📊</span>
-              <span class="metric-label">DESEMPENHO</span>
+
+              <span class="metric-icon plug">
+                🔌
+              </span>
+
+              <span class="metric-label">
+                CORRENTE
+              </span>
+
             </div>
-            <div id="desempenhoValue" class="metric-value">82%</div>
+
+            <div
+              id="correnteValue"
+              class="metric-value"
+            >
+              4.72 A
+            </div>
+
           </article>
+
+
+          <!-- POTÊNCIA -->
+
+          <article class="metric-card">
+
+            <div class="metric-header">
+
+              <span class="metric-icon battery">
+                🔋
+              </span>
+
+              <span class="metric-label">
+                POTÊNCIA
+              </span>
+
+            </div>
+
+            <div
+              id="potenciaValue"
+              class="metric-value"
+            >
+              94.9 W
+            </div>
+
+          </article>
+
+
+          <!-- TEMPERATURA -->
+
+          <article class="metric-card">
+
+            <div class="metric-header">
+
+              <span class="metric-icon temp">
+                🌡
+              </span>
+
+              <span class="metric-label">
+                TEMPERATURA
+              </span>
+
+            </div>
+
+            <div
+              id="temperaturaValue"
+              class="metric-value"
+            >
+              46.3 °C
+            </div>
+
+          </article>
+
+
+          <!-- DESEMPENHO -->
+
+          <article class="metric-card">
+
+            <div class="metric-header">
+
+              <span class="metric-icon performance">
+                📊
+              </span>
+
+              <span class="metric-label">
+                DESEMPENHO
+              </span>
+
+            </div>
+
+            <div
+              id="desempenhoValue"
+              class="metric-value"
+            >
+              82%
+            </div>
+
+          </article>
+
         </section>
+
+
+        <!-- ===================================================
+             STATUS
+        ==================================================== -->
 
         <section class="panel status-panel">
+
           <div class="panel-header">
-            <h2>STATUS DO SISTEMA</h2>
+
+            <h2>
+              STATUS DO SISTEMA
+            </h2>
+
           </div>
-          <div id="systemStatus" class="system-status status-normal">
+
+          <div
+            id="systemStatus"
+            class="system-status status-normal"
+          >
             🟢 SISTEMA OPERANDO NORMALMENTE
           </div>
+
         </section>
 
-        <section id="monitoring" class="panel charts-panel">
+
+        <!-- ===================================================
+             GRÁFICOS / HISTÓRICO
+        ==================================================== -->
+
+        <section
+          id="monitoring"
+          class="panel charts-panel"
+        >
+
           <div class="panel-header">
-            <h2>MONITORAMENTO EM TEMPO REAL</h2>
+
+            <div>
+
+              <h2>
+                MONITORAMENTO EM TEMPO REAL
+              </h2>
+
+              <p class="panel-description">
+                Histórico das medições registradas pelo sistema.
+              </p>
+
+            </div>
+
+
+            <!--
+              Esses dois botões já são reconhecidos
+              pelo novo script.js.
+            -->
+
+            <div class="history-actions">
+
+              <button
+                id="exportHistoryBtn"
+                class="history-btn"
+                type="button"
+              >
+                ⬇ EXPORTAR CSV
+              </button>
+
+              <button
+                id="clearHistoryBtn"
+                class="history-btn history-btn-danger"
+                type="button"
+              >
+                🗑 LIMPAR HISTÓRICO
+              </button>
+
+            </div>
+
           </div>
+
 
           <div class="chart-grid">
+
+
             <div class="chart-card">
-              <div class="chart-label">Potência × Tempo</div>
+
+              <div class="chart-label">
+                Potência × Tempo
+              </div>
+
               <canvas id="powerChart"></canvas>
+
             </div>
 
+
             <div class="chart-card">
-              <div class="chart-label">Corrente × Tempo</div>
+
+              <div class="chart-label">
+                Corrente × Tempo
+              </div>
+
               <canvas id="currentChart"></canvas>
+
             </div>
 
+
             <div class="chart-card">
-              <div class="chart-label">Temperatura × Tempo</div>
+
+              <div class="chart-label">
+                Temperatura × Tempo
+              </div>
+
               <canvas id="temperatureChart"></canvas>
+
             </div>
 
+
             <div class="chart-card">
-              <div class="chart-label">Irradiância × Tempo</div>
+
+              <div class="chart-label">
+                Irradiância × Tempo
+              </div>
+
               <canvas id="irradianceChart"></canvas>
+
             </div>
+
+
           </div>
+
         </section>
 
-        <section id="simulation" class="panel simulation-panel">
+
+        <!-- ===================================================
+             SIMULAÇÃO
+        ==================================================== -->
+
+        <section
+          id="simulation"
+          class="panel simulation-panel"
+        >
+
           <div class="panel-header">
-            <h2>MODO DE SIMULAÇÃO</h2>
+
+            <h2>
+              MODO DE SIMULAÇÃO
+            </h2>
+
           </div>
+
+
           <p class="panel-description">
             Escolha um cenário para testar o comportamento do sistema.
           </p>
 
-          <div class="scenario-buttons" id="scenarioButtons">
-            <button class="scenario-btn active" data-scenario="clean" type="button">
+
+          <div
+            class="scenario-buttons"
+            id="scenarioButtons"
+          >
+
+
+            <button
+              class="scenario-btn active"
+              data-scenario="clean"
+              type="button"
+            >
               🟢 PAINEL LIMPO
             </button>
-            <button class="scenario-btn" data-scenario="light" type="button">
+
+
+            <button
+              class="scenario-btn"
+              data-scenario="light"
+              type="button"
+            >
               🟡 SUJEIRA LEVE
             </button>
-            <button class="scenario-btn" data-scenario="moderate" type="button">
+
+
+            <button
+              class="scenario-btn"
+              data-scenario="moderate"
+              type="button"
+            >
               🟠 SUJEIRA MODERADA
             </button>
-            <button class="scenario-btn" data-scenario="intense" type="button">
+
+
+            <button
+              class="scenario-btn"
+              data-scenario="intense"
+              type="button"
+            >
               🔴 SUJEIRA INTENSA
             </button>
-            <button class="scenario-btn" data-scenario="shadow" type="button">
+
+
+            <button
+              class="scenario-btn"
+              data-scenario="shadow"
+              type="button"
+            >
               🌑 SOMBREAMENTO
             </button>
+
+
           </div>
+
         </section>
 
-        <section id="maintenance" class="panel cleaning-panel">
+
+        <!-- ===================================================
+             LIMPEZA
+        ==================================================== -->
+
+        <section
+          id="maintenance"
+          class="panel cleaning-panel"
+        >
+
           <div class="panel-header">
-            <h2>SISTEMA DE LIMPEZA</h2>
+
+            <h2>
+              SISTEMA DE LIMPEZA
+            </h2>
+
           </div>
 
-          <div id="cleaningStatus" class="cleaning-status">Aguardando análise</div>
 
-          <div class="progress-shell" aria-label="Progresso da limpeza">
-            <div id="cleaningProgress" class="progress-bar"></div>
+          <div
+            id="cleaningStatus"
+            class="cleaning-status"
+          >
+            Aguardando análise
           </div>
 
-          <button id="cleaningBtn" class="cleaning-btn" type="button">
+
+          <div
+            class="progress-shell"
+            aria-label="Progresso da limpeza"
+          >
+
+            <div
+              id="cleaningProgress"
+              class="progress-bar"
+            ></div>
+
+          </div>
+
+
+          <button
+            id="cleaningBtn"
+            class="cleaning-btn"
+            type="button"
+          >
             🧹 AUTORIZAR LIMPEZA
           </button>
+
         </section>
 
-        <section id="events" class="panel events-panel">
+
+        <!-- ===================================================
+             EVENTOS
+        ==================================================== -->
+
+        <section
+          id="events"
+          class="panel events-panel"
+        >
+
           <div class="panel-header">
-            <h2>HISTÓRICO DE EVENTOS</h2>
+
+            <h2>
+              HISTÓRICO DE EVENTOS
+            </h2>
+
           </div>
 
-          <ul id="eventLog" class="event-log"></ul>
+
+          <ul
+            id="eventLog"
+            class="event-log"
+          ></ul>
+
         </section>
+
+
       </main>
+
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <!--
+      IMPORTANTE:
+      Chart.js agora será local.
+      Isso permite funcionar mesmo sem internet.
+    -->
+
+    <script src="chart.umd.min.js"></script>
+
     <script src="script.js"></script>
+
   </body>
 </html>
